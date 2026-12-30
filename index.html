@@ -38,7 +38,7 @@
                         <img src="images/baby-box.jpg" alt="صندوق المولود" class="product-img">
                     </div>
                     <h3>صندوق المولود</h3>
-                    <p>هدية مثالية لاستقبال المولود الجديد - ملابس قطنية + زيوت طبيعية</p>
+                    <p>ملابس قطنية + زيوت طبيعية + هدايا</p>
                     <div class="price-container">
                         <span class="original-price">4,500 أوقية</span>
                         <span class="price">3,500 أوقية</span>
@@ -53,7 +53,7 @@
                         <img src="images/hospitality-box.jpg" alt="صندوق الضيافة" class="product-img">
                     </div>
                     <h3>صندوق الضيافة</h3>
-                    <p>تمور فاخرة وحلويات محلية ومكسرات مختارة</p>
+                    <p>تمر فاخر + مكسرات + حلويات محلية</p>
                     <div class="price-container">
                         <span class="original-price">3,500 أوقية</span>
                         <span class="price">3,000 أوقية</span>
@@ -68,7 +68,7 @@
                         <img src="images/care-box.jpg" alt="صندوق العناية" class="product-img">
                     </div>
                     <h3>صندوق العناية</h3>
-                    <p>زيوت طبيعية للعناية بالبشرة والشعر - مكونات عضوية 100%</p>
+                    <p>زيوت طبيعية 100% للبشرة والشعر</p>
                     <div class="price-container">
                         <span class="original-price">5,000 أوقية</span>
                         <span class="price">4,000 أوقية</span>
@@ -80,18 +80,10 @@
         </section>
 
         <section class="features">
-            <div class="feature-item">
-                <span class="feature-icon">🚚</span>
-                <span>توصيل سريع</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-icon">💰</span>
-                <span>دفع عند الاستلام</span>
-            </div>
-            <div class="feature-item">
-                <span class="feature-icon">🎁</span>
-                <span>تغليف أنيق</span>
-            </div>
+            <div class="feature-item"><span class="feature-icon">🚚</span><span>توصيل سريع</span></div>
+            <div class="feature-item"><span class="feature-icon">💰</span><span>دفع عند الاستلام</span></div>
+            <div class="feature-item"><span class="feature-icon">🎁</span><span>تغليف أنيق</span></div>
+            <div class="feature-item"><span class="feature-icon">🎀</span><span>رسالة مجانية</span></div>
         </section>
 
         <section class="orders-history">
@@ -109,14 +101,53 @@
                     <input type="tel" id="phone" placeholder="رقم الهاتف" required>
                     <input type="text" id="location" placeholder="الحي / الموقع" required>
                     <input type="hidden" id="boxType">
+
+                    <!-- 🎀 خيارات التغليف -->
+                    <div class="packaging-section">
+                        <h4>🎀 اختر نوع التغليف</h4>
+                        <label class="pack-option">
+                            <input type="radio" name="packaging" value="classic" data-price="0" checked onchange="updatePrice()">
+                            <div class="pack-info">
+                                <strong>كلاسيكي</strong>
+                                <span>صندوق + شريط أنيق</span>
+                            </div>
+                            <span class="pack-price">مجاني</span>
+                        </label>
+                        <label class="pack-option">
+                            <input type="radio" name="packaging" value="premium" data-price="500" onchange="updatePrice()">
+                            <div class="pack-info">
+                                <strong>فاخر ⭐</strong>
+                                <span>صندوق مقوى + ورق حريري + بطاقة</span>
+                            </div>
+                            <span class="pack-price">+500</span>
+                        </label>
+                        <label class="pack-option">
+                            <input type="radio" name="packaging" value="colored" data-price="300" onchange="updatePrice()">
+                            <div class="pack-info">
+                                <strong>ملوّن</strong>
+                                <span>تغليف بألوان المناسبات</span>
+                            </div>
+                            <span class="pack-price">+300</span>
+                        </label>
+                    </div>
+
+                    <!-- 🎀 رسالة مجانية -->
+                    <div class="gift-note-section">
+                        <h4>🎀 رسالة على البطاقة (مجانية)</h4>
+                        <input type="text" id="giftNote" placeholder="مثال: ألف مبروك، بارك الله لكما">
+                    </div>
+
                     <textarea id="message" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-                    
+
                     <div class="coupon-row">
                         <input type="text" id="coupon" placeholder="كود الخصم (مثال: BABY20)" class="coupon-input">
                         <button type="button" class="coupon-btn" onclick="applyCoupon()">تطبيق</button>
                     </div>
                     <div id="couponMsg" class="coupon-msg"></div>
-                    
+
+                    <!-- 💰 ملخص السعر الديناميكي -->
+                    <div class="price-summary" id="priceSummary"></div>
+
                     <button type="submit">📱 إرسال الطلب عبر واتساب</button>
                 </form>
             </div>

@@ -12,6 +12,12 @@ const COUPONS = {
     "VIP30": { percent: 30, onlyBox: null, label: "خصم VIP 30% (محدود)" }
 };
 
+const PACKAGING = {
+    "classic": { name: "كلاسيكي", price: 0 },
+    "premium": { name: "فاخر", price: 500 },
+    "colored": { name: "ملوّن", price: 300 }
+};
+
 let appliedCoupon = null;
 
 let timeLeft = 24 * 60 * 60;
@@ -26,17 +32,65 @@ function updateTimer() {
 setInterval(updateTimer, 1000);
 updateTimer();
 
+// 🎀 حساب السعر الإجمالي (منتج + تغليف - كوبون)
+function calculateTotal() {
+    const boxType = document.getElementById('boxType').value;
+    const p = PRODUCTS[boxType];
+    if (!p) return 0;
+
+    const packPrice = getSelectedPackPrice();
+    const couponPercent = appliedCoupon ? appliedCoupon.percent : 0;
+
+    const afterCoupon = Math.round(p.price * (1 - couponPercent / 100));
+    const total = afterCoupon + packPrice;
+
+    return {
+        basePrice: p.price,
+        packPrice: packPrice,
+        packName: getSelectedPackName(),
+        couponPercent: couponPercent,
+        total: total
+    };
+}
+
+function getSelectedPackPrice() {
+    const sel = document.querySelector('input[name="packaging"]:checked');
+    return sel ? parseInt(sel.dataset.price) : 0;
+}
+
+function getSelectedPackName() {
+    const sel = document.querySelector('input[name="packaging"]:checked');
+    return sel ? PACKAGING[sel.value].name : 'كلاسيكي';
+}
+
+// 🎀 تحديث عرض السعر عند تغيير التغليف أو الكوبون
+function updatePrice() {
+    const calc = calculateTotal();
+    const summary = document.getElementById('priceSummary');
+    if (!summary || !calc.total) return;
+
+    let html = `📦 السعر: ${calc.basePrice} + 🎀 تغليف ${calc.packName}: ${calc.packPrice}`;
+    if (calc.couponPercent > 0) {
+        html += ` - 🎟️ خصم ${calc.couponPercent}%`;
+    }
+    html += `<span class="total">الإجمالي: ${calc.total} أوقية</span>`;
+    summary.innerHTML = html;
+}
+
 function openOrder(boxType) {
     document.getElementById('orderModal').style.display = 'block';
     document.getElementById('boxType').value = boxType;
     appliedCoupon = null;
     document.getElementById('coupon').value = '';
     document.getElementById('couponMsg').textContent = '';
+    document.querySelector('input[name="packaging"][value="classic"]').checked = true;
+
     const p = PRODUCTS[boxType];
     document.getElementById('selectedProduct').innerHTML = `
         ${boxType}<br>
         <small>السعر: ${p.price} أوقية (بدلاً من ${p.originalPrice})</small>
     `;
+    updatePrice();
 }
 
 function closeOrder() {
@@ -52,15 +106,15 @@ function applyCoupon() {
     if (!code) { msg.textContent = "اكتب كود الخصم أولاً"; msg.className = 'coupon-msg error'; return; }
 
     const c = COUPONS[code];
-    if (!c) { msg.textContent = "❌ كود غير صحيح"; msg.className = 'coupon-msg error'; appliedCoupon = null; return; }
+    if (!c) { msg.textContent = "❌ كود غير صحيح"; msg.className = 'coupon-msg error'; appliedCoupon = null; updatePrice(); return; }
     if (c.onlyBox && c.onlyBox !== boxType) {
-        msg.textContent = `⚠️ هذا الكوبون لـ ${c.onlyBox} فقط`; msg.className = 'coupon-msg error'; appliedCoupon = null; return;
+        msg.textContent = `⚠️ هذا الكوبون لـ ${c.onlyBox} فقط`; msg.className = 'coupon-msg error'; appliedCoupon = null; updatePrice(); return;
     }
 
     appliedCoupon = { code, percent: c.percent };
-    const newPrice = Math.round(p.price * (1 - c.percent / 100));
-    msg.innerHTML = `✅ ${c.label} — السعر بعد الخصم: <span class="discount-final">${newPrice} أوقية</span>`;
+    msg.innerHTML = `✅ ${c.label}`;
     msg.className = 'coupon-msg success';
+    updatePrice();
 }
 
 function saveOrder(order) {
@@ -79,7 +133,7 @@ function displayOrders() {
             <div class="order-info">
                 <strong>${o.box_type}</strong>
                 <span>${o.name} • ${o.phone}</span>
-                <small>${o.date}${o.coupon ? ' 🎟️ ' + o.coupon : ''}</small>
+                <small>🎀 ${o.packName} ${o.date}${o.coupon ? ' 🎟️ ' + o.coupon : ''}</small>
             </div>
             <div class="order-price">${o.finalPrice} أوقية</div>
         </div>
@@ -90,16 +144,18 @@ document.getElementById('orderForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const boxType = document.getElementById('boxType').value;
     const p = PRODUCTS[boxType];
-    const couponPercent = appliedCoupon ? appliedCoupon.percent : 0;
-    const finalPrice = Math.round(p.price * (1 - couponPercent / 100));
+    const calc = calculateTotal();
 
     const order = {
         name: document.getElementById('name').value,
         phone: document.getElementById('phone').value,
         location: document.getElementById('location').value,
         box_type: boxType,
+        packName: calc.packName,
+        packPrice: calc.packPrice,
+        giftNote: document.getElementById('giftNote').value,
         price: p.price,
-        finalPrice: finalPrice,
+        finalPrice: calc.total,
         coupon: appliedCoupon ? appliedCoupon.code : '',
         message: document.getElementById('message').value,
         date: new Date().toLocaleString('ar-MR')
@@ -111,7 +167,9 @@ document.getElementById('orderForm').addEventListener('submit', (e) => {
     const msg = `🎁 طلب جديد من Your Gifts!
 
 📦 المنتج: ${order.box_type}
-💰 السعر بعد الخصم: ${finalPrice} أوقية
+🎀 التغليف: ${order.packName} (${order.packPrice} أوقية)
+💌 رسالة البطاقة: ${order.giftNote || 'لا يوجد'}
+💰 السعر الإجمالي: ${calc.total} أوقية
 🎟️ الكوبون: ${order.coupon || 'لا يوجد'}
 👤 الاسم: ${order.name}
 📱 الهاتف: ${order.phone}
