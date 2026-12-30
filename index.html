@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Gifts - هدايا نواكشوط</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#667eea">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <div class="container">
+        <div class="promo-banner">
+            <div class="promo-content">
+                <span class="promo-icon">🎉</span>
+                <div class="promo-text">
+                    <strong>عروض نهاية العام!</strong>
+                    <span>خصم حتى 30% على جميع الصناديق</span>
+                </div>
+                <div class="promo-timer" id="promoTimer">23:59:45</div>
+            </div>
+        </div>
+
+        <header>
+            <h1>🎁 Your Gifts</h1>
+            <p>هدايا أنيقة تُوصّل لباب بيتك في نواكشوط</p>
+        </header>
+
+        <section class="products">
+            <h2>✨ اختر صندوقك المفضل</h2>
+            <div class="product-grid">
+                <div class="product-card featured">
+                    <div class="discount-badge">خصم 20%</div>
+                    <div class="product-image-container">
+                        <img src="images/baby-box.jpg" alt="صندوق المولود" class="product-img">
+                    </div>
+                    <h3>صندوق المولود</h3>
+                    <p>هدية مثالية لاستقبال المولود الجديد - ملابس قطنية + زيوت طبيعية</p>
+                    <div class="price-container">
+                        <span class="original-price">4,500 أوقية</span>
+                        <span class="price">3,500 أوقية</span>
+                    </div>
+                    <button class="order-btn" onclick="openOrder('صندوق المولود')">اطلب الآن</button>
+                    <button class="share-btn" onclick="shareProduct('صندوق المولود')">🔗 مشاركة</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="discount-badge hot">خصم 15%</div>
+                    <div class="product-image-container">
+                        <img src="images/hospitality-box.jpg" alt="صندوق الضيافة" class="product-img">
+                    </div>
+                    <h3>صندوق الضيافة</h3>
+                    <p>تمور فاخرة وحلويات محلية ومكسرات مختارة</p>
+                    <div class="price-container">
+                        <span class="original-price">3,500 أوقية</span>
+                        <span class="price">3,000 أوقية</span>
+                    </div>
+                    <button class="order-btn" onclick="openOrder('صندوق الضيافة')">اطلب الآن</button>
+                    <button class="share-btn" onclick="shareProduct('صندوق الضيافة')">🔗 مشاركة</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="discount-badge">خصم 25%</div>
+                    <div class="product-image-container">
+                        <img src="images/care-box.jpg" alt="صندوق العناية" class="product-img">
+                    </div>
+                    <h3>صندوق العناية</h3>
+                    <p>زيوت طبيعية للعناية بالبشرة والشعر - مكونات عضوية 100%</p>
+                    <div class="price-container">
+                        <span class="original-price">5,000 أوقية</span>
+                        <span class="price">4,000 أوقية</span>
+                    </div>
+                    <button class="order-btn" onclick="openOrder('صندوق العناية')">اطلب الآن</button>
+                    <button class="share-btn" onclick="shareProduct('صندوق العناية')">🔗 مشاركة</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="feature-item">
+                <span class="feature-icon">🚚</span>
+                <span>توصيل سريع</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">💰</span>
+                <span>دفع عند الاستلام</span>
+            </div>
+            <div class="feature-item">
+                <span class="feature-icon">🎁</span>
+                <span>تغليف أنيق</span>
+            </div>
+        </section>
+
+        <section class="orders-history">
+            <h2>📋 سجل طلباتي</h2>
+            <div id="ordersList"></div>
+        </section>
+
+        <div id="orderModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeOrder()">&times;</span>
+                <h2>تفاصيل الطلب</h2>
+                <div id="selectedProduct" class="selected-product"></div>
+                <form id="orderForm">
+                    <input type="text" id="name" placeholder="الاسم الكامل" required>
+                    <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+                    <input type="text" id="location" placeholder="الحي / الموقع" required>
+                    <input type="hidden" id="boxType">
+                    <textarea id="message" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+                    
+                    <div class="coupon-row">
+                        <input type="text" id="coupon" placeholder="كود الخصم (مثال: BABY20)" class="coupon-input">
+                        <button type="button" class="coupon-btn" onclick="applyCoupon()">تطبيق</button>
+                    </div>
+                    <div id="couponMsg" class="coupon-msg"></div>
+                    
+                    <button type="submit">📱 إرسال الطلب عبر واتساب</button>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Your Gifts - نواكشوط، موريتانيا 🇲🇷</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+    "name": "Your Gifts - هدايا نواكشوط",
+    "short_name": "Your Gifts",
+    "description": "صناديق هدايا أنيقة تُوصّل لباب بيتك في نواكشوط",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#667eea",
+    "theme_color": "#667eea",
+    "dir": "rtl",
+    "lang": "ar",
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ]
+}
